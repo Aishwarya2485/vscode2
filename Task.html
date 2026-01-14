@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+  <div id="myDiv" style="width:200px; height:200px; border:1px solid black;">
+    Color Box
+  </div>
+  <!-- task 14.3 -->
+  <button id="colorBtn">Change Color</button>
+  <script>
+    let colorData1 = {
+      colors: ["red", "blue", "green", "yellow", "purple"]
+    };
+    function getRandomColor() {
+      let index = Math.floor(Math.random() * colorData1.colors.length);
+      return colorData1.colors[index];
+    }
+    function setDivBackgroundColor(color) {
+      document.getElementById("myDiv").style.backgroundColor = color;
+    }
+    document.getElementById("colorBtn").addEventListener("click", function () {
+      let randomColor = getRandomColor(); // function + Math object
+      setDivBackgroundColor(randomColor); // function call
+    });
+  </script>
+  <!-- task14.4 -->
+  <button id="colorBtn2">Change Background Color</button>
+  <script>
+    let colorData2 = {
+      colors: ["red", "blue", "green", "yellow", "purple", "orange"]
+    };
+    function getRandomColor() {
+      let index = Math.floor(Math.random() * colorData2.colors.length); // local scope
+      return colorData2.colors[index];
+    }
+    function setBodyBackgroundColor(color) {
+      document.body.style.backgroundColor = color;
+    }
+    document.getElementById("colorBtn2").addEventListener("click", function () {
+      let randomColor = getRandomColor();   // function + Math object
+      setBodyBackgroundColor(randomColor);  // function call
+    });
+  </script>
+  <!-- task14.5 -->
+  <div class="modal fade" id="myModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Webpage Link</h5>
+        </div>
+        <div class="modal-body">
+          <p id="modalMessage">Link will appear here...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"
+    integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+    integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
+    crossorigin="anonymous"></script>
+  <script>
+    let modalData = {
+      links: [
+        "https://yourwebpagelink.com"
+      ]
+    };
+
+
+    function getRandomLink() {
+      let index = Math.floor(Math.random() * modalData.links.length);
+      return modalData.links[index];
+    }
+
+
+    function showModal(link) {
+      document.getElementById("modalMessage").innerHTML =
+        `Here is your webpage link: <a href="${link}" target="_blank">${link}</a>`;
+      $('#myModal').modal('show');
+    }
+
+
+    window.onload = function () {
+      let randomLink = getRandomLink();
+      showModal(randomLink);
+    };
+  </script>
+  <!-- task15.1 -->
+  <script>
+    let num = 10900;
+    if (num % 3 === 0) {
+      console.log(num + " is a multiple of 3");
+    } else {
+      console.log(num + " is NOT a multiple of 3");
+    }
+  </script>
+  <!-- task15.2 -->
+  <script>
+    const str = "I am learning js";
+    const subWord = "js";
+
+    const haystack = str.toLowerCase().trim();
+    const needle = subWord.toLowerCase().trim();
+
+    if (haystack.includes(needle)) {
+      console.log(`'${subWord}' exists in the string.`);
+    } else {
+      console.log(`'${subWord}' does NOT exist in the string.`);
+    }
+  </script>
+  <!-- task15.3 -->
+  <script>
+    let p = prompt("Enter principle amount:");
+    let r = prompt("Enter rate:");
+    let t = prompt("Enter time:");
+
+    p = Number(p);
+    r = Number(r);
+    t = Number(t);
+
+    if (p > 0 && r > 0 && t > 0) {
+
+      let interest = ((p / r) * t) / 100;
+      alert("Complex Interest = " + interest);
+    } else {
+      alert("Invalid input! Please enter positive numbers for principle, rate, and time.");
+    }
+  </script>
+  <!-- task16.1 -->
+  <script>
+    let n = prompt("Enter a number:");
+    n = Number(n);
+
+    for (let i = 1; i <= n; i++) {
+      if (i % 2 === 0) {
+        console.log(i);
+      }
+    }
+  </script>
+  <!-- task16.2 -->
+  <script>
+
+    let char = prompt("Enter a character:").toLowerCase();
+
+    let vowels = ['a', 'e', 'i', 'o', 'u'];
+
+    let isVowel = false;
+
+    for (let i = 0; i < vowels.length; i++) {
+      if (char === vowels[i]) {
+        isVowel = true;
+        break;
+      }
+    }
+
+    if (isVowel) {
+      alert(char + " is a vowel");
+    } else {
+      alert(char + " is a consonant");
+    }
+  </script>
+  <!-- task16.3 -->
+  <script>
+    let evenCount = 0;
+    let oddCount = 0;
+
+    for (let i = 1; i <= 999; i++) {
+      if (i % 2 === 0) {
+        evenCount++;
+      } else {
+        oddCount++;
+      }
+    }
+    console.log("Even numbers count:", evenCount);
+    console.log("Odd numbers count:", oddCount);
+  </script>
+
+  <!-- task16.4 -->
+
+  <script>
+    let str2 = "hello";
+    let charToCount = "l";
+    let count = 0;
+
+    for (let i = 0; i < str2.length; i++) {
+      if (str2[i] === charToCount) {
+        count++;
+      }
+    }
+
+    console.log(`Count of '${charToCount}' in "${str}" = ${count}`);
+
+  </script>
+  <!-- task16.5 -->
+  <script>
+    let arr = [1, 9, 8];
+    let sum = 0;
+
+    for (let i = 0; i < arr.length; i++) {
+      sum += arr[i];
+    }
+
+    let average = sum / arr.length;
+
+    console.log("Sum = " + sum);
+    console.log("Average = " + average);
+  </script>
+  <!-- task16.6 -->
+  <script>
+    let arr1 = [12, 45, 7, 89, 23];
+
+    let largest = arr1[0];
+
+    for (let i = 1; i < arr1.length; i++) {
+      if (arr1[i] > largest) {
+        largest = arr1[i];
+      }
+    }
+    console.log("Largest number in array = " + largest);
+  </script>
+  <!-- task18 -->
+
+  <body>
+    <div style="width:200px; height:400px; border:1px solid black;">
+      <form id="myForm">
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <label>Email:</label>
+        <input type="text" id="email">
+
+        <label>Contact:</label>
+        <input type="text" id="contact" pattern="\d{10}">
+        <label>Age:</label>
+        <input type="number" id="age">
+
+        <label>Designation:</label>
+        <input type="text" id="designation">
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+
+        <label>Select Files:</label>
+        <input type="file" id="files" multiple>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <p id="errorMsg" style="color:red;"></p>
+
+      <script>
+        document.getElementById("myForm").addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          let name = document.getElementById("name").value.trim();
+          let email = document.getElementById("email").value.trim();
+          if (!email.includes("@")) {
+            alert("Email is available");
+          } else {
+            alert("Email is not available");
+          }
+          let contact = document.getElementById("contact").value.trim();
+          let age = document.getElementById("age").value.trim();
+          let designation = document.getElementById("designation").value.trim();
+          let dob = document.getElementById("dob").value;
+          let files = document.getElementById("files").files;
+        });
+      </script>
+    </div>
+  </body>
+  <!-- task17 -->
+   <body>
+    <h1 class="text-center"> To-Do-Today</h1>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+        <input id="inputTag" type="text" placeholder="enter the title">
+        <button class="btn btn-primary"onclick="addTask()">
+            Add Task
+        </button>
+    </div>
+    <div id="parent" 
+    class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2">
+    </div>
+
+    <script>
+
+        console.log("js is running");
+
+        let ToDoToday = [
+            {
+                title: "Wakeup at 5 am",
+                completed:true,
+            },
+            {
+                title: "Workout for 1 hour",
+                completed:false,
+            },
+
+        ];
+
+
+        let ToDoTodayParent = document.getElementById("parent");
+         let inputTag = document.getElementById("inputTag")
+
+       
+        function showToDoToday() {
+            ToDoTodayParent.innerHTML='';
+            ToDoToday.forEach((ele, index) => {
+
+                ToDoTodayParent.innerHTML = ToDoTodayParent.innerHTML +
+                    `  <div>
+                <input type="checkbox" onclick="handleCheckbox(${index})" ${ele.completed ? "checked":"null"}/>
+                <span class="${ele.completed ?'text-decoration-line-through':'null'}"> ${ele.title} </span>
+                <button class="btn btn-warning" onclick="handleEdit(${index})">edit</button> 
+                <button class="btn btn-danger " onclick="handleDelete(${index})">delete</button>
+                </div>`
+            });
+        }
+        function handleCheckbox(index){
+            ToDoToday[index].completed= !ToDoToday[index].completed
+            showToDoToday()
+        }
+
+           function addTask() {
+             ToDoToday.push({
+              title:inputTag.value
+           });
+
+           showToDoToday();
+
+          console.log(ToDoToday, 'ToDoToday in add task')
+         }
+         
+         function handleEdit(index){ 
+            let updatedTitle = prompt("enter new title");
+            ToDoToday[index].title=updatedTitle;
+            showToDoToday()
+         }
+        
+        function handleDelete(index) {
+            ToDoToday.splice(index,1);
+
+            showToDoToday()
+        }
+     showToDoToday();
+
+    </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

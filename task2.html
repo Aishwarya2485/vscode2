@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+  
+  <!-- task20.1 -->
+   <div id="result"></div>
+  <script>
+    let data = {
+      "numbers": [10, 15, 25, 30, 18, 40]
+    };
+    let arr = data.numbers;
+    let firstGreater = arr.find(num => num > 20);
+
+    console.log(firstGreater);
+    // task20.2 
+
+    let arr1= data.numbers;
+    let firstLess = arr1.find(num => num < 20);
+
+    document.getElementById("result").innerHTML =
+      "First element less than 20 is: " + firstLess;
+
+  </script>
+  <!-- task20.3 -->
+   <div id="result2"></div>
+  <script>
+    let data2 = {
+      "users": [
+        { "id": 101, "name": "Alice", "age": 25 },
+        { "id": 102, "name": "Bob", "age": 30 },
+        { "id": 103, "name": "Charlie", "age": 28 },
+        { "id": 104, "name": "Diana", "age": 22 }
+      ]
+    };
+
+    let arr4 = data2.users;
+
+    let randomIndex = Math.floor(Math.random() * arr4.length);
+    let randomId = arr4[randomIndex].id;
+
+    let filtered = arr4.filter(user => user.id === randomId);
+
+    document.getElementById("result2").innerHTML = "Random ID picked: " + randomId + "<br>" +
+      "Filtered User: " + JSON.stringify(filtered[0]);
+
+  </script>
+  <!-- task20.4 -->
+   <div id="result3"></div>
+  <script>
+    let data5 = {
+      "number": [90, 89, 56, 45]
+    };
+
+    let arr5 = data5.number;
+    let output = "";
+    arr5.forEach(num=> {
+      if (num % 2 === 0) {
+        output += num + " is Even<br>";
+      } else {
+        output += num + " is Odd<br>";
+      }
+    });
+
+    document.getElementById("result3").innerHTML = output;
+  </script>
+  <!-- task20.5 -->
+   <script>
+    class Book{
+      author=' ';
+      pages=0;
+      constructor(author,pages){
+        this.author=author;
+        this.pages=pages;
+      }
+      typeOfBook(){
+        console.log(`No of page is ${this.pages} and written by ${this.author}`)
+      }
+    }
+    let book1=new Book('Aishwarya',236);
+    book1.typeOfBook()
+    let book2=new Book('Meghana',433);
+    book2.typeOfBook()
+   </script>
+   <!-- task20.6 -->
+    <script>
+   class Animal{
+    animal='';
+    name='';
+    age=0;
+     constructor(animal,name,age){
+        this.animal=animal;
+        this.name=name;
+        this.age=age;
+      }
+      AnimalDetails(){
+        console.log(` Animal ${this.animal} name of animal is ${this.name} and age of animal is ${this.age}`)
+      }
+    }
+    let animal1=new Animal('Cat','Subhi',5)
+    animal1.AnimalDetails()
+    let animal2=new Animal('Dog','Modi',8)
+    animal2.AnimalDetails()
+
+</script>
+    <!-- task19.2 -->
+    <h2>Enter Your Data</h2>
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="age" placeholder="age">
+  <button onclick="user(callback)">Submit</button>
+
+  <p id="result4"></p>
+  <script>
+    function user(callback) {
+       let data = document.getElementById("name").value;
+      let data1 = document.getElementById("age").value;
+      callback(data,data1);
+     display(data,data1)
+    }
+    function display(data,data1){
+      console.log(data,data1)
+    }
+   function callback(data,data1) {
+      document.getElementById("result4").innerHTML = "You entered name: " + data+ "  age  "+data1;
+    }
+ user();
+  </script>
+  <!-- task19.1-->
+  <body>
+    <h1 class="text-center"> To-Do-Today</h1>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <input id="inputTag" type="text" placeholder="enter the title">
+      <button class="btn btn-primary" onclick="addTask()">
+        Add Task
+      </button>
+    </div>
+    <div id="parent" class="d-flex flex-column justify-content-center align-items-center gap-2 mt-2">
+    </div>
+
+    <script>
+
+      console.log("js is running");
+
+      let ToDoToday = [];
+      async function getToDoToday() {
+        console.log(1);
+        let res = await fetch("https://jsonplaceholder.typicode.com/todos")
+        console.log(res, "res");
+        let data = await res.json();
+        ToDoToday = data;
+        showToDoToday();
+        console.log(data, 'data')
+        console.log(2);
+      }
+      getToDoToday();
+      let ToDoTodayParent = document.getElementById("parent");
+      let inputTag = document.getElementById("inputTag")
+
+
+      function showToDoToday() {
+        ToDoTodayParent.innerHTML = '';
+        ToDoToday.forEach((ele, index) => {
+
+          ToDoTodayParent.innerHTML = ToDoTodayParent.innerHTML +
+            `  <div>
+                <input type="checkbox" onclick="handleCheckbox(${index})" ${ele.completed ? "checked" : "null"}/>
+                <span class="${ele.completed ? 'text-decoration-line-through' : 'null'}"> ${ele.title} </span>
+                <button class="btn btn-warning" onclick="handleEdit(${index})">edit</button> 
+                <button class="btn btn-danger " onclick="handleDelete(${index})">delete</button>
+                </div>`
+        });
+      }
+
+      function handleCheckbox(index) {
+        ToDoToday[index].completed = !ToDoToday[index].completed
+        showToDoToday()
+      }
+
+      function addTask() {
+        ToDoToday.push({
+          title: inputTag.value
+        });
+
+        showToDoToday();
+
+        console.log(ToDoToday, 'ToDoToday in add task')
+      }
+
+      function handleEdit(index) {
+        let updatedTitle = prompt("enter new title");
+        ToDoToday[index].title = updatedTitle;
+        showToDoToday()
+      }
+
+      function handleDelete(index) {
+        ToDoToday.splice(index, 1);
+
+        showToDoToday()
+      }
+      showToDoToday();
+
+    </script>
+  </body>
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+   </body>
+</html>
